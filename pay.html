@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תשלום ב״שווה בשווה״</title>
+<meta name="robots" content="noindex">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap');
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; font-family: Rubik, system-ui, sans-serif; color: #151833;
+         background: linear-gradient(135deg, #2B1A99, #6A3DF0 55%, #2F7BEA); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .card { background: #fff; border-radius: 28px; padding: 32px 24px 26px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 24px 60px rgba(20, 10, 80, .35); }
+  .logo { width: 64px; height: 64px; margin: 0 auto 14px; }
+  h1 { font-size: 21px; margin: 0 0 4px; font-weight: 700; }
+  .sub { color: #6E7391; font-size: 15px; margin: 0; }
+  .amt { font-size: 44px; font-weight: 700; margin: 18px 0 4px; direction: ltr; }
+  .note { color: #6E7391; font-size: 15px; min-height: 20px; }
+  .btn { display: block; text-decoration: none; border-radius: 18px; padding: 16px; font-size: 17px; font-weight: 700; margin-top: 12px; }
+  .main { background: linear-gradient(90deg, #3A6FF0, #6A3DF0); color: #fff; margin-top: 24px; }
+  .soft { background: #EFEAFF; color: #6A3DF0; }
+  .foot { color: #A4A8BF; font-size: 12.5px; margin-top: 18px; line-height: 1.5; }
+  .ios { display: none; background: #F3F4FA; border-radius: 16px; padding: 14px; margin-top: 16px; color: #6E7391; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <svg class="logo" viewBox="0 0 48 48"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A3DF0"/><stop offset="1" stop-color="#00B8A9"/></linearGradient></defs>
+    <circle cx="24" cy="24" r="24" fill="url(#g)"/><path d="M22 10a14 14 0 0 0 0 28z" fill="#fff"/><path d="M26 10a14 14 0 0 1 0 28z" fill="#fff" fill-opacity=".6"/></svg>
+  <h1 id="title">בקשת תשלום</h1>
+  <p class="sub" id="who"></p>
+  <div class="amt" id="amt"></div>
+  <div class="note" id="note"></div>
+  <a class="btn main" id="open" href="#">פתיחה באפליקציה ותשלום</a>
+  <a class="btn soft" id="get" href="https://github.com/TOP-EDIT/shaveh-updates/releases/latest/download/ShavehBeShaveh.apk">עוד אין לי את האפליקציה: הורדה</a>
+  <div class="ios" id="ios">גרסת האייפון בדרך. בינתיים אפשר להעביר מאפליקציית הבנק לפי מספר הטלפון.</div>
+  <div class="foot">״שווה בשווה״ לא מחזיקה כסף: ההעברה עוברת ישירות מבנק לבנק, בלי עמלות.</div>
+</div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var n = (q.get('n') || '').replace(/[^0-9]/g, '');
+  var a = parseInt(q.get('a') || '0', 10);
+  var t = q.get('t') || '';
+  document.getElementById('who').textContent = n ? 'לטלפון ' + n : '';
+  if (a > 0) document.getElementById('amt').textContent = '₪' + (a / 100).toLocaleString('he-IL', { minimumFractionDigits: a % 100 ? 2 : 0 });
+  document.getElementById('note').textContent = t;
+  var params = 'n=' + encodeURIComponent(n) + (a > 0 ? '&a=' + a : '') + (t ? '&t=' + encodeURIComponent(t) : '');
+  var android = /android/i.test(navigator.userAgent), ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var get = document.getElementById('get').href;
+  var link = android
+    ? 'intent://pay?' + params + '#Intent;scheme=shaveh;package=com.shaveh.app;S.browser_fallback_url=' + encodeURIComponent(get) + ';end'
+    : 'shaveh://pay?' + params;
+  document.getElementById('open').href = link;
+  if (ios) { document.getElementById('ios').style.display = 'block'; document.getElementById('get').style.display = 'none'; document.getElementById('open').style.display = 'none'; }
+</script>
+</body>
+</html>
